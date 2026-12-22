@@ -21,8 +21,6 @@
     "debugScript": false,
     "lang": "csharp",
     "language": "csharp",
-    "params": [
-      "ChangeType"
-    ]
+    "params": []
   }
 }

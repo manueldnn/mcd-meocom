@@ -2,13 +2,13 @@
   "InputFields": [],
   "OutputFields": [
     {
-      "Id": 16,
+      "Id": 88,
       "Name": "AlertsJson",
       "DefaultValue": "[AlertsJson=[]]",
       "Type": "Output",
       "InputType": "Text",
       "EntityVersionId": null,
-      "WorkflowId": 14,
+      "WorkflowId": 74,
       "ContractFieldId": null,
       "IsDeleted": false,
       "Required": false,
@@ -16,7 +16,7 @@
       "OrderIndex": 0
     }
   ],
-  "Id": 14,
+  "Id": 74,
   "GlobalId": "db085099-815e-4855-9a89-56ef616e9fcf",
   "ContractId": null,
   "ConfigGenerationGlobalId": "db085099-815e-4855-9a89-56ef616e9fcf",
@@ -26,15 +26,15 @@
   "IsDebug": false,
   "IsSystem": true,
   "ActionList": {
-    "Id": 804,
-    "GlobalId": "35d134f3-220c-4967-9370-d73419e9b80b",
+    "Id": 2435,
+    "GlobalId": "279e31ad-7769-46ae-b080-69a761e0160f",
     "Actions": [
       {
-        "Id": 556,
+        "Id": 1753,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Notes",
         "ActionErrorMessage": null,
-        "ActionStackId": 804,
+        "ActionStackId": 2435,
         "ActionType": "Notes",
         "Condition": null,
         "IsDeleted": false,
@@ -43,9 +43,9 @@
         "DiagramUID": "Activity_nv_notes",
         "ActionParameters": [
           {
-            "Id": 2590,
+            "Id": 8639,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 556,
+            "ActionId": 1753,
             "Name": "Notes",
             "Value": "<p>Checks whether this site is ready to upgrade to the next major version of Plant an App.</p>\n<p>The next version comes from <strong>GetNextMajorVersion</strong> (IsDev=True, AllowBeta=True). Its requirements come from <strong>GetInstallPackages</strong> (minimum, recommended and maximum DNN versions) and <strong>GetMinSQLforABVersion</strong> (minimum SQL Server and database compatibility level).</p>\n<p>When the next version is newer than the installed one, the workflow raises these alerts:</p>\n<ul>\n<li><strong>dnn.manual</strong> (Medium): one-off for the upgrade to 2.0. DNN is below 10.2.1, which the DNN upgrade included in the Plant an App upgrade cannot start from. Sets <strong>paa_preventMajorUpgrades</strong>: DNN must be upgraded manually first.</li>\n<li><strong>dnn.upgrade</strong> (Warning): DNN is below the next version's recommended version, so the Plant an App upgrade will also upgrade the DNN Platform. Sets <strong>paa_requireDnnUpgrade</strong>. Not raised together with dnn.manual.</li>\n<li><strong>dnn.max</strong> (Warning): DNN is above the next version's maximum. The upgrade may proceed with restricted support; no flag.</li>\n<li><strong>sql.min</strong> (Medium): the database compatibility level is below the next version's minimum. Sets <strong>paa_preventMajorUpgrades</strong>, which makes the Updates screen block major upgrades.</li>\n</ul>\n<p>Flags are stored with the alert in paa.AlertData and clear when the alert closes. If the update service cannot be reached, a single <strong>service</strong> Warning is raised instead.</p>",
             "ActionStackId": null,
@@ -61,11 +61,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 557,
+        "Id": 1754,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Initialize",
         "ActionErrorMessage": null,
-        "ActionStackId": 804,
+        "ActionStackId": 2435,
         "ActionType": "ApplyTokens",
         "Condition": null,
         "IsDeleted": false,
@@ -74,9 +74,9 @@
         "DiagramUID": "Activity_nv_init",
         "ActionParameters": [
           {
-            "Id": 2591,
+            "Id": 8640,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 557,
+            "ActionId": 1754,
             "Name": "TokenizeTokenNames",
             "Value": null,
             "ActionStackId": null,
@@ -87,9 +87,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2592,
+            "Id": 8641,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 557,
+            "ActionId": 1754,
             "Name": "RecursionCount",
             "Value": "1",
             "ActionStackId": null,
@@ -100,9 +100,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2593,
+            "Id": 8642,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 557,
+            "ActionId": 1754,
             "Name": "Tokens",
             "Value": [
               {
@@ -127,11 +127,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 558,
+        "Id": 1755,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Get Next Version",
         "ActionErrorMessage": null,
-        "ActionStackId": 804,
+        "ActionStackId": 2435,
         "ActionType": "ServerRequestHttpClient",
         "Condition": null,
         "IsDeleted": false,
@@ -140,9 +140,9 @@
         "DiagramUID": "Activity_nv_next",
         "ActionParameters": [
           {
-            "Id": 2594,
+            "Id": 8643,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "URL",
             "Value": "https://services.plantanapp.com/api/GetNextMajorVersion?CurrentVersion=[CurrentVersion]&IsDev=True&AllowBeta=True",
             "ActionStackId": null,
@@ -153,9 +153,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2595,
+            "Id": 8644,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "UrlTokenContext",
             "Value": "Url",
             "ActionStackId": null,
@@ -166,9 +166,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2596,
+            "Id": 8645,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "UseSSL",
             "Value": null,
             "ActionStackId": null,
@@ -179,9 +179,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2597,
+            "Id": 8646,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "Certificate",
             "Value": null,
             "ActionStackId": null,
@@ -192,9 +192,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2598,
+            "Id": 8647,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "Timeout",
             "Value": "30",
             "ActionStackId": null,
@@ -205,9 +205,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2599,
+            "Id": 8648,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "HttpMethod",
             "Value": "GET",
             "ActionStackId": null,
@@ -218,9 +218,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2600,
+            "Id": 8649,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "Data",
             "Value": null,
             "ActionStackId": null,
@@ -231,9 +231,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2601,
+            "Id": 8650,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "DoNotEscapeTokens",
             "Value": null,
             "ActionStackId": null,
@@ -244,9 +244,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2602,
+            "Id": 8651,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "DisableReferer",
             "Value": null,
             "ActionStackId": null,
@@ -257,9 +257,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2603,
+            "Id": 8652,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "UseDNNProxySettings",
             "Value": null,
             "ActionStackId": null,
@@ -270,9 +270,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2604,
+            "Id": 8653,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "AddCurrentCookies",
             "Value": null,
             "ActionStackId": null,
@@ -283,9 +283,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2605,
+            "Id": 8654,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "IgnoreErrors",
             "Value": true,
             "ActionStackId": null,
@@ -296,20 +296,20 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2609,
+            "Id": 8658,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "OnError",
             "Value": {
-              "Id": 805,
-              "GlobalId": "620830f8-8fa7-4d76-a9e0-c2c1d90edcf5",
+              "Id": 2436,
+              "GlobalId": "0e1f168c-b037-425a-9d84-b9b4b502c554",
               "Actions": [
                 {
-                  "Id": 559,
+                  "Id": 1756,
                   "GlobalId": "00000000-0000-0000-0000-000000000000",
                   "Description": "Record service error",
                   "ActionErrorMessage": null,
-                  "ActionStackId": 805,
+                  "ActionStackId": 2436,
                   "ActionType": "ApplyTokens",
                   "Condition": null,
                   "IsDeleted": false,
@@ -318,9 +318,9 @@
                   "DiagramUID": "c42d167b-74f6-45f7-b547-0ad0f1fe0b61",
                   "ActionParameters": [
                     {
-                      "Id": 2606,
+                      "Id": 8655,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 559,
+                      "ActionId": 1756,
                       "Name": "TokenizeTokenNames",
                       "Value": null,
                       "ActionStackId": null,
@@ -331,9 +331,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2607,
+                      "Id": 8656,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 559,
+                      "ActionId": 1756,
                       "Name": "RecursionCount",
                       "Value": "1",
                       "ActionStackId": null,
@@ -344,9 +344,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2608,
+                      "Id": 8657,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 559,
+                      "ActionId": 1756,
                       "Name": "Tokens",
                       "Value": [
                         {
@@ -369,7 +369,7 @@
               ],
               "IsInvalid": false
             },
-            "ActionStackId": 805,
+            "ActionStackId": 2436,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -377,9 +377,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2610,
+            "Id": 8659,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "CookieContainerToken",
             "Value": null,
             "ActionStackId": null,
@@ -390,9 +390,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2611,
+            "Id": 8660,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "Headers",
             "Value": [],
             "ActionStackId": null,
@@ -403,9 +403,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2612,
+            "Id": 8661,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "OutputTokenName",
             "Value": "NextVersion",
             "ActionStackId": null,
@@ -416,9 +416,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2613,
+            "Id": 8662,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 558,
+            "ActionId": 1755,
             "Name": "OutputHeaders",
             "Value": [],
             "ActionStackId": null,
@@ -434,11 +434,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 560,
+        "Id": 1757,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Get DNN Requirements",
         "ActionErrorMessage": null,
-        "ActionStackId": 804,
+        "ActionStackId": 2435,
         "ActionType": "ServerRequestHttpClient",
         "Condition": null,
         "IsDeleted": false,
@@ -447,9 +447,9 @@
         "DiagramUID": "Activity_nv_dnn",
         "ActionParameters": [
           {
-            "Id": 2614,
+            "Id": 8663,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "URL",
             "Value": "https://services.plantanapp.com/api/GetInstallPackages?ABVersion=[NextVersion]",
             "ActionStackId": null,
@@ -460,9 +460,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2615,
+            "Id": 8664,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "UrlTokenContext",
             "Value": "Url",
             "ActionStackId": null,
@@ -473,9 +473,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2616,
+            "Id": 8665,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "UseSSL",
             "Value": null,
             "ActionStackId": null,
@@ -486,9 +486,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2617,
+            "Id": 8666,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "Certificate",
             "Value": null,
             "ActionStackId": null,
@@ -499,9 +499,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2618,
+            "Id": 8667,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "Timeout",
             "Value": "30",
             "ActionStackId": null,
@@ -512,9 +512,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2619,
+            "Id": 8668,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "HttpMethod",
             "Value": "GET",
             "ActionStackId": null,
@@ -525,9 +525,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2620,
+            "Id": 8669,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "Data",
             "Value": null,
             "ActionStackId": null,
@@ -538,9 +538,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2621,
+            "Id": 8670,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "DoNotEscapeTokens",
             "Value": null,
             "ActionStackId": null,
@@ -551,9 +551,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2622,
+            "Id": 8671,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "DisableReferer",
             "Value": null,
             "ActionStackId": null,
@@ -564,9 +564,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2623,
+            "Id": 8672,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "UseDNNProxySettings",
             "Value": null,
             "ActionStackId": null,
@@ -577,9 +577,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2624,
+            "Id": 8673,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "AddCurrentCookies",
             "Value": null,
             "ActionStackId": null,
@@ -590,9 +590,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2625,
+            "Id": 8674,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "IgnoreErrors",
             "Value": true,
             "ActionStackId": null,
@@ -603,20 +603,20 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2629,
+            "Id": 8678,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "OnError",
             "Value": {
-              "Id": 806,
-              "GlobalId": "31f9a987-89d2-4d7c-b3c8-d291bab938e3",
+              "Id": 2437,
+              "GlobalId": "ab1249ad-83b0-46f9-9c3b-5985d1848b05",
               "Actions": [
                 {
-                  "Id": 561,
+                  "Id": 1758,
                   "GlobalId": "00000000-0000-0000-0000-000000000000",
                   "Description": "Record service error",
                   "ActionErrorMessage": null,
-                  "ActionStackId": 806,
+                  "ActionStackId": 2437,
                   "ActionType": "ApplyTokens",
                   "Condition": null,
                   "IsDeleted": false,
@@ -625,9 +625,9 @@
                   "DiagramUID": "f10ca4e3-3ea4-4d2d-9dd1-658e81d56814",
                   "ActionParameters": [
                     {
-                      "Id": 2626,
+                      "Id": 8675,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 561,
+                      "ActionId": 1758,
                       "Name": "TokenizeTokenNames",
                       "Value": null,
                       "ActionStackId": null,
@@ -638,9 +638,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2627,
+                      "Id": 8676,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 561,
+                      "ActionId": 1758,
                       "Name": "RecursionCount",
                       "Value": "1",
                       "ActionStackId": null,
@@ -651,9 +651,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2628,
+                      "Id": 8677,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 561,
+                      "ActionId": 1758,
                       "Name": "Tokens",
                       "Value": [
                         {
@@ -676,7 +676,7 @@
               ],
               "IsInvalid": false
             },
-            "ActionStackId": 806,
+            "ActionStackId": 2437,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -684,9 +684,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2630,
+            "Id": 8679,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "CookieContainerToken",
             "Value": null,
             "ActionStackId": null,
@@ -697,9 +697,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2631,
+            "Id": 8680,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "Headers",
             "Value": [],
             "ActionStackId": null,
@@ -710,9 +710,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2632,
+            "Id": 8681,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "OutputTokenName",
             "Value": "InstallPackagesJson",
             "ActionStackId": null,
@@ -723,9 +723,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2633,
+            "Id": 8682,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 560,
+            "ActionId": 1757,
             "Name": "OutputHeaders",
             "Value": [],
             "ActionStackId": null,
@@ -741,11 +741,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 562,
+        "Id": 1759,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Get SQL Requirements",
         "ActionErrorMessage": null,
-        "ActionStackId": 804,
+        "ActionStackId": 2435,
         "ActionType": "ServerRequestHttpClient",
         "Condition": null,
         "IsDeleted": false,
@@ -754,9 +754,9 @@
         "DiagramUID": "Activity_nv_sql",
         "ActionParameters": [
           {
-            "Id": 2634,
+            "Id": 8683,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "URL",
             "Value": "https://services.plantanapp.com/api/GetMinSQLforABVersion?PaAVersion=[NextVersion]",
             "ActionStackId": null,
@@ -767,9 +767,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2635,
+            "Id": 8684,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "UrlTokenContext",
             "Value": "Url",
             "ActionStackId": null,
@@ -780,9 +780,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2636,
+            "Id": 8685,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "UseSSL",
             "Value": null,
             "ActionStackId": null,
@@ -793,9 +793,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2637,
+            "Id": 8686,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "Certificate",
             "Value": null,
             "ActionStackId": null,
@@ -806,9 +806,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2638,
+            "Id": 8687,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "Timeout",
             "Value": "30",
             "ActionStackId": null,
@@ -819,9 +819,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2639,
+            "Id": 8688,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "HttpMethod",
             "Value": "GET",
             "ActionStackId": null,
@@ -832,9 +832,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2640,
+            "Id": 8689,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "Data",
             "Value": null,
             "ActionStackId": null,
@@ -845,9 +845,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2641,
+            "Id": 8690,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "DoNotEscapeTokens",
             "Value": null,
             "ActionStackId": null,
@@ -858,9 +858,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2642,
+            "Id": 8691,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "DisableReferer",
             "Value": null,
             "ActionStackId": null,
@@ -871,9 +871,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2643,
+            "Id": 8692,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "UseDNNProxySettings",
             "Value": null,
             "ActionStackId": null,
@@ -884,9 +884,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2644,
+            "Id": 8693,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "AddCurrentCookies",
             "Value": null,
             "ActionStackId": null,
@@ -897,9 +897,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2645,
+            "Id": 8694,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "IgnoreErrors",
             "Value": true,
             "ActionStackId": null,
@@ -910,20 +910,20 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2649,
+            "Id": 8698,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "OnError",
             "Value": {
-              "Id": 807,
-              "GlobalId": "468fde2a-ae81-4ec9-8e0b-b6c2451dd3ca",
+              "Id": 2438,
+              "GlobalId": "9dc7fc1f-8613-4e2b-a3bf-f1d7ac823087",
               "Actions": [
                 {
-                  "Id": 563,
+                  "Id": 1760,
                   "GlobalId": "00000000-0000-0000-0000-000000000000",
                   "Description": "Record service error",
                   "ActionErrorMessage": null,
-                  "ActionStackId": 807,
+                  "ActionStackId": 2438,
                   "ActionType": "ApplyTokens",
                   "Condition": null,
                   "IsDeleted": false,
@@ -932,9 +932,9 @@
                   "DiagramUID": "eb2c046f-2965-4b01-b42c-865559807a75",
                   "ActionParameters": [
                     {
-                      "Id": 2646,
+                      "Id": 8695,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 563,
+                      "ActionId": 1760,
                       "Name": "TokenizeTokenNames",
                       "Value": null,
                       "ActionStackId": null,
@@ -945,9 +945,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2647,
+                      "Id": 8696,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 563,
+                      "ActionId": 1760,
                       "Name": "RecursionCount",
                       "Value": "1",
                       "ActionStackId": null,
@@ -958,9 +958,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2648,
+                      "Id": 8697,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 563,
+                      "ActionId": 1760,
                       "Name": "Tokens",
                       "Value": [
                         {
@@ -983,7 +983,7 @@
               ],
               "IsInvalid": false
             },
-            "ActionStackId": 807,
+            "ActionStackId": 2438,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -991,9 +991,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2650,
+            "Id": 8699,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "CookieContainerToken",
             "Value": null,
             "ActionStackId": null,
@@ -1004,9 +1004,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2651,
+            "Id": 8700,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "Headers",
             "Value": [],
             "ActionStackId": null,
@@ -1017,9 +1017,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2652,
+            "Id": 8701,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "OutputTokenName",
             "Value": "MinSqlJson",
             "ActionStackId": null,
@@ -1030,9 +1030,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2653,
+            "Id": 8702,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 562,
+            "ActionId": 1759,
             "Name": "OutputHeaders",
             "Value": [],
             "ActionStackId": null,
@@ -1048,11 +1048,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 564,
+        "Id": 1761,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Compare Requirements",
         "ActionErrorMessage": null,
-        "ActionStackId": 804,
+        "ActionStackId": 2435,
         "ActionType": "RunSql",
         "Condition": null,
         "IsDeleted": false,
@@ -1061,9 +1061,9 @@
         "DiagramUID": "Activity_nv_compare",
         "ActionParameters": [
           {
-            "Id": 2654,
+            "Id": 8703,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "ConnectionString",
             "Value": null,
             "ActionStackId": null,
@@ -1074,9 +1074,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2655,
+            "Id": 8704,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "QueryTimeout",
             "Value": null,
             "ActionStackId": null,
@@ -1087,9 +1087,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2656,
+            "Id": 8705,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "UseTransactions",
             "Value": false,
             "ActionStackId": null,
@@ -1100,9 +1100,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2657,
+            "Id": 8706,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "SqlQuery",
             "Value": "SET NOCOUNT ON;\n\nDECLARE @CompatibilityPage NVARCHAR(200) = N'https://learn.plantanapp.com/docs/current/important-notes/compatibility';\nDECLARE @MajorUpdatePage NVARCHAR(200) = N'https://learn.plantanapp.com/docs/current/updates/updating-plant-an-app#installing-a-major-version-update';\n\n-- One-off for the upgrade to Plant an App 2.0: some sites were allowed to upgrade to 1.28 while staying on DNN 9.13.x.\n-- The DNN upgrade that runs with the Plant an App upgrade only works from DNN 10.2.1, so those sites must upgrade DNN manually first.\nDECLARE @ManualDnnUpgradeNextVersion NVARCHAR(10) = N'2.0';\nDECLARE @ManualDnnUpgradeBelow NVARCHAR(50) = N'10.2.1';\nDECLARE @ServiceProblem NVARCHAR(MAX) = NULLIF(LTRIM(RTRIM(ISNULL(@ServiceError, N''))), N'');\nDECLARE @NextVersion NVARCHAR(50) = LTRIM(RTRIM(REPLACE(REPLACE(REPLACE(ISNULL(@NextVersionResponse, N''), N'\"', N''), CHAR(13), N''), CHAR(10), N'')));\nDECLARE @PackagesJson NVARCHAR(MAX) = CASE WHEN ISJSON(@InstallPackagesJson) = 1 THEN @InstallPackagesJson END;\nDECLARE @SqlJson NVARCHAR(MAX) = CASE WHEN ISJSON(@MinSqlJson) = 1 THEN @MinSqlJson END;\n\nDECLARE @CurrentDnnVersion NVARCHAR(50) = (SELECT TOP 1 CONCAT(Major, '.', Minor, '.', Build) FROM {databaseOwner}[{objectQualifier}Version] ORDER BY VersionId DESC);\nDECLARE @CurrentCompatibilityLevel INT = (SELECT compatibility_level FROM sys.databases WHERE name = DB_NAME());\nDECLARE @SqlServerVersion NVARCHAR(50) = CAST(SERVERPROPERTY('ProductVersion') AS NVARCHAR(50));\n\nDECLARE @MinimumDnnVersion NVARCHAR(50) = JSON_VALUE(@PackagesJson, '$.DnnMinVersion');\nDECLARE @RecommendedDnnVersion NVARCHAR(50) = JSON_VALUE(@PackagesJson, '$.DnnVersion');\nDECLARE @MaximumDnnVersion NVARCHAR(50) = JSON_VALUE(@PackagesJson, '$.DnnMaxVersion');\nDECLARE @MinimumSqlServer NVARCHAR(100) = NULLIF(JSON_VALUE(@SqlJson, '$.SQLVersion'), N'');\nDECLARE @MinimumCompatibilityLevel INT = TRY_CAST(NULLIF(JSON_VALUE(@SqlJson, '$.CompatibilityDesignation'), N'') AS INT);\n\n-- Compare versions as numbers (major * 1,000,000 + minor * 1,000 + build); unparseable versions become NULL through TRY_CAST.\nDECLARE @Versions TABLE (Name VARCHAR(20) PRIMARY KEY, Version NVARCHAR(50), VersionKey BIGINT);\nINSERT INTO @Versions (Name, Version) VALUES\n    ('CurrentPaa', @CurrentPaaVersion),\n    ('NextPaa', @NextVersion),\n    ('CurrentDnn', @CurrentDnnVersion),\n    ('MinimumDnn', @MinimumDnnVersion),\n    ('RecommendedDnn', @RecommendedDnnVersion),\n    ('MaximumDnn', @MaximumDnnVersion),\n    ('ManualDnnNextPaa', @ManualDnnUpgradeNextVersion),\n    ('ManualDnnBelow', @ManualDnnUpgradeBelow);\n\nUPDATE v\nSET VersionKey = TRY_CAST(PARSENAME(n.Version3, 3) AS BIGINT) * 1000000\n               + TRY_CAST(PARSENAME(n.Version3, 2) AS BIGINT) * 1000\n               + TRY_CAST(PARSENAME(n.Version3, 1) AS BIGINT)\nFROM @Versions v\nCROSS APPLY (SELECT LEN(v.Version) - LEN(REPLACE(v.Version, '.', '')) AS Dots) d\nCROSS APPLY (\n    SELECT CASE d.Dots\n        WHEN 0 THEN v.Version + '.0.0'\n        WHEN 1 THEN v.Version + '.0'\n        WHEN 2 THEN v.Version\n        WHEN 3 THEN PARSENAME(v.Version, 4) + '.' + PARSENAME(v.Version, 3) + '.' + PARSENAME(v.Version, 2)\n    END AS Version3\n) n;\n\nDECLARE @CurrentPaaKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'CurrentPaa');\nDECLARE @NextPaaKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'NextPaa');\nDECLARE @CurrentDnnKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'CurrentDnn');\nDECLARE @MinimumDnnKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'MinimumDnn');\nDECLARE @RecommendedDnnKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'RecommendedDnn');\nDECLARE @MaximumDnnKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'MaximumDnn');\nDECLARE @ManualDnnNextPaaKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'ManualDnnNextPaa');\nDECLARE @ManualDnnBelowKey BIGINT = (SELECT VersionKey FROM @Versions WHERE Name = 'ManualDnnBelow');\n\nIF @ServiceProblem IS NULL AND @NextPaaKey IS NULL\n    SET @ServiceProblem = N'The next version of Plant an App could not be determined.';\n\nIF @ServiceProblem IS NULL AND @NextPaaKey > @CurrentPaaKey\n   AND (@MinimumDnnKey IS NULL OR @RecommendedDnnKey IS NULL OR @MaximumDnnKey IS NULL OR @MinimumCompatibilityLevel IS NULL)\n    SET @ServiceProblem = N'The requirements for Plant an App ' + @NextVersion + N' could not be read.';\n\nDECLARE @Alerts TABLE (resourceId NVARCHAR(450), severity VARCHAR(20), properties NVARCHAR(MAX));\n\nIF @ServiceProblem IS NOT NULL\nBEGIN\n    INSERT INTO @Alerts (resourceId, severity, properties)\n    SELECT 'service', 'Warning', (\n        SELECT\n            N'Could not check readiness for the next version' AS Title,\n            LEFT(N'The Plant an App update service could not provide the requirements for the next version. ' + @ServiceProblem, 450) AS Details,\n            N'<p>Readiness for the next version of Plant an App could not be checked because the update service at https://services.plantanapp.com did not respond as expected.</p>'\n            + N'<p>The check runs again on its next schedule. If this alert persists, make sure this server can reach https://services.plantanapp.com.</p>' AS Instructions,\n            @ServiceProblem AS ServiceError\n        FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\n    );\nEND\nELSE IF @NextPaaKey > @CurrentPaaKey\nBEGIN\n    -- One-off, upgrade to 2.0 only: DNN below 10.2.1 cannot be upgraded by the Plant an App upgrade; block the major upgrade until DNN is upgraded manually.\n    DECLARE @ManualDnnUpgrade BIT = CASE\n        WHEN @NextPaaKey / 1000 = @ManualDnnNextPaaKey / 1000 AND @CurrentDnnKey < @ManualDnnBelowKey THEN 1\n        ELSE 0\n    END;\n\n    IF @ManualDnnUpgrade = 1\n        INSERT INTO @Alerts (resourceId, severity, properties)\n        SELECT 'dnn.manual', 'Medium', (\n            SELECT\n                N'Upgrade DNN manually before upgrading to Plant an App ' + @NextVersion AS Title,\n                N'This site is running DNN ' + @CurrentDnnVersion + N'. The upgrade to Plant an App ' + @NextVersion + N' can only upgrade the DNN Platform from DNN ' + @ManualDnnUpgradeBelow\n                + N' or higher. Upgrade DNN manually to DNN ' + @ManualDnnUpgradeBelow + N' or higher first. The upgrade to Plant an App ' + @NextVersion + N' is blocked until then.' AS Details,\n                N'<p>The upgrade to Plant an App ' + @NextVersion + N' also upgrades the DNN Platform, but only from DNN ' + @ManualDnnUpgradeBelow + N' or higher. This site is running DNN ' + @CurrentDnnVersion\n                + N', so the upgrade to Plant an App ' + @NextVersion + N' is blocked.</p>'\n                + N'<p>Upgrade the DNN Platform manually to DNN ' + @ManualDnnUpgradeBelow + N' or higher. DNN ' + @RecommendedDnnVersion + N' is recommended for Plant an App ' + @NextVersion\n                + N'. Take a full backup of the site and database first, and check whether other extension modules installed on this site need updating for the new DNN version.</p>'\n                + N'<p>This alert closes on the next check after DNN is upgraded. Run the check from the Dashboard to update it straight away.</p>'\n                + N'<p>See <a href=\"' + @MajorUpdatePage + N'\" target=\"_blank\" rel=\"nofollow\">Installing a major version update</a> and the <a href=\"' + @CompatibilityPage + N'\" target=\"_blank\" rel=\"nofollow\">compatibility page</a>.</p>' AS Instructions,\n                @NextVersion AS NextVersion,\n                @CurrentDnnVersion AS CurrentDnnVersion,\n                @ManualDnnUpgradeBelow AS RequiredDnnVersion,\n                @RecommendedDnnVersion AS RecommendedDnnVersion,\n                'true' AS paa_preventMajorUpgrades\n            FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\n        );\n\n    -- AC1: DNN below the next version's recommended version; the Plant an App upgrade also upgrades the DNN Platform (as UpgradePlantAnApp does).\n    -- Not raised with dnn.manual, which already explains that DNN must be upgraded first.\n    IF @ManualDnnUpgrade = 0 AND @CurrentDnnKey < @RecommendedDnnKey\n        INSERT INTO @Alerts (resourceId, severity, properties)\n        SELECT 'dnn.upgrade', 'Warning', (\n            SELECT\n                N'DNN Platform will be upgraded with Plant an App ' + @NextVersion AS Title,\n                N'This site is running DNN ' + @CurrentDnnVersion + N'. The upgrade to Plant an App ' + @NextVersion + N' will also upgrade the DNN Platform to DNN ' + @RecommendedDnnVersion\n                + N'. Check whether other extension modules need updating before you upgrade.' AS Details,\n                N'<p>The upgrade to Plant an App ' + @NextVersion + N' also upgrades the DNN Platform from DNN ' + @CurrentDnnVersion + N' to DNN ' + @RecommendedDnnVersion\n                + N', the version recommended for Plant an App ' + @NextVersion + N'. Plant an App is no longer upgraded without the DNN Platform.</p>'\n                + N'<p>Before you upgrade, check whether other extension modules installed on this site need updating for DNN ' + @RecommendedDnnVersion + N', and take a full backup of the site and database.</p>'\n                + N'<p>See <a href=\"' + @MajorUpdatePage + N'\" target=\"_blank\" rel=\"nofollow\">Installing a major version update</a> and the <a href=\"' + @CompatibilityPage + N'\" target=\"_blank\" rel=\"nofollow\">compatibility page</a>.</p>' AS Instructions,\n                @NextVersion AS NextVersion,\n                @CurrentDnnVersion AS CurrentDnnVersion,\n                @MinimumDnnVersion AS MinimumDnnVersion,\n                @RecommendedDnnVersion AS RecommendedDnnVersion,\n                'true' AS paa_requireDnnUpgrade\n            FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\n        );\n\n    -- AC3: DNN above the next version's maximum; the upgrade may proceed with restricted support.\n    IF @CurrentDnnKey > @MaximumDnnKey\n        INSERT INTO @Alerts (resourceId, severity, properties)\n        SELECT 'dnn.max', 'Warning', (\n            SELECT\n                N'DNN version is newer than Plant an App ' + @NextVersion + N' was tested with' AS Title,\n                N'This site is running DNN ' + @CurrentDnnVersion + N', which is newer than the maximum version Plant an App ' + @NextVersion + N' was tested with (DNN ' + @MaximumDnnVersion\n                + N'). Support will be restricted until your application has Plant an App and DNN versions known to be compatible.' AS Details,\n                N'<p>You can still upgrade to Plant an App ' + @NextVersion + N', but it has only been tested with DNN up to version ' + @MaximumDnnVersion + N'. This site is running DNN ' + @CurrentDnnVersion + N'.</p>'\n                + N'<p>Support will be restricted until your application has Plant an App and DNN versions known to be compatible.</p>'\n                + N'<p>See the <a href=\"' + @CompatibilityPage + N'\" target=\"_blank\" rel=\"nofollow\">compatibility page</a> for supported DNN versions.</p>' AS Instructions,\n                @NextVersion AS NextVersion,\n                @CurrentDnnVersion AS CurrentDnnVersion,\n                @MaximumDnnVersion AS MaximumDnnVersion\n            FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\n        );\n\n    -- AC4: database compatibility level below the next version's minimum; paa_preventMajorUpgrades makes the Updates screen block major upgrades.\n    IF @CurrentCompatibilityLevel < @MinimumCompatibilityLevel\n        INSERT INTO @Alerts (resourceId, severity, properties)\n        SELECT 'sql.min', 'Medium', (\n            SELECT\n                N'SQL Server compatibility level is too low for Plant an App ' + @NextVersion AS Title,\n                N'Plant an App ' + @NextVersion + N' requires at least ' + ISNULL(@MinimumSqlServer, N'SQL Server') + N' (database compatibility level ' + CAST(@MinimumCompatibilityLevel AS NVARCHAR(10))\n                + N'). This database is at compatibility level ' + CAST(@CurrentCompatibilityLevel AS NVARCHAR(10)) + N'. The upgrade to Plant an App ' + @NextVersion + N' is blocked until this is resolved.' AS Details,\n                N'<p>Plant an App ' + @NextVersion + N' requires at least ' + ISNULL(@MinimumSqlServer, N'SQL Server') + N' with a database compatibility level of ' + CAST(@MinimumCompatibilityLevel AS NVARCHAR(10))\n                + N' or higher. This database is at compatibility level ' + CAST(@CurrentCompatibilityLevel AS NVARCHAR(10)) + N' on SQL Server ' + @SqlServerVersion + N'.</p>'\n                + N'<p>Raise the compatibility level by running the following SQL command:</p>'\n                + N'<p>ALTER DATABASE CURRENT<br>SET COMPATIBILITY_LEVEL = ' + CAST(@MinimumCompatibilityLevel AS NVARCHAR(10)) + N';</p>'\n                + N'<p>If your SQL Server does not support this level, upgrade SQL Server to ' + ISNULL(@MinimumSqlServer, N'a supported version') + N' or later first.</p>'\n                + N'<p>See the <a href=\"' + @CompatibilityPage + N'\" target=\"_blank\" rel=\"nofollow\">compatibility page</a> for supported SQL Server versions.</p>' AS Instructions,\n                @NextVersion AS NextVersion,\n                @CurrentCompatibilityLevel AS CurrentCompatibilityLevel,\n                @MinimumCompatibilityLevel AS MinimumCompatibilityLevel,\n                @MinimumSqlServer AS MinimumSqlServer,\n                'true' AS paa_preventMajorUpgrades\n            FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\n        );\nEND\n\nSELECT ISNULL((\n    SELECT resourceId, severity, JSON_QUERY(properties) AS properties\n    FROM @Alerts\n    FOR JSON PATH\n), NCHAR(91) + NCHAR(93)) AS AlertsJson; -- An empty JSON array, spelled with NCHAR: the action applies tokens to this SQL, so literals must not contain square brackets.\n",
             "ActionStackId": null,
@@ -1113,17 +1113,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2658,
+            "Id": 8707,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "OnError",
             "Value": {
-              "Id": 808,
-              "GlobalId": "1f9f33a4-6b16-4897-960f-917ba8604314",
+              "Id": 2439,
+              "GlobalId": "84777b8d-1357-4ea8-b3bc-01d077b1f3b2",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 808,
+            "ActionStackId": 2439,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -1131,9 +1131,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2659,
+            "Id": 8708,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "ShowErrors",
             "Value": true,
             "ActionStackId": null,
@@ -1144,9 +1144,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2660,
+            "Id": 8709,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "DbConnector",
             "Value": {
               "Entry": "",
@@ -1164,9 +1164,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2661,
+            "Id": 8710,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "BindTokens",
             "Value": [
               {
@@ -1198,9 +1198,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2662,
+            "Id": 8711,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "OutputTokenName",
             "Value": "AlertsJson",
             "ActionStackId": null,
@@ -1211,9 +1211,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2663,
+            "Id": 8712,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 564,
+            "ActionId": 1761,
             "Name": "ExtractColumns",
             "Value": [],
             "ActionStackId": null,

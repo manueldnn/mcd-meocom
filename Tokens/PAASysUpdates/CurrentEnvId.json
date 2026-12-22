@@ -17,8 +17,6 @@
   "src": {
     "type": "db",
     "sql": "SELECT EnvId FROM {databaseOwner}[{objectQualifier}PlantAnApp_Configuration_Environment]\r\nWHERE PortalId = '[Portal:PortalId]'",
-    "col": "",
-    "cols": "",
     "connStr": "",
     "params": []
   }

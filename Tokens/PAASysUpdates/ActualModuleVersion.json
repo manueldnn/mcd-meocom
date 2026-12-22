@@ -17,11 +17,7 @@
   "src": {
     "type": "db",
     "sql": "SELECT Version\nFROM {databaseOwner}[{objectQualifier}Packages]\nWHERE FriendlyName = '[TknParams:FriendlyName]'",
-    "col": "",
-    "cols": "",
     "connStr": "",
-    "params": [
-      "FriendlyName"
-    ]
+    "params": []
   }
 }

@@ -17,12 +17,7 @@
   "src": {
     "type": "db",
     "sql": "SELECT ModuleID\r\nFROM {databaseOwner}[{objectQualifier}TabModules]\r\nWHERE TabID = '[TknParams:TabID]' AND ModuleTitle = '[TknParams:ModuleName]'",
-    "col": "",
-    "cols": "",
     "connStr": "",
-    "params": [
-      "TabID",
-      "ModuleName"
-    ]
+    "params": []
   }
 }

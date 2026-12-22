@@ -561,7 +561,7 @@
       &lt;OrderIndex&gt;4&lt;/OrderIndex&gt;
       &lt;ActionType&gt;RunSql&lt;/ActionType&gt;
       &lt;Description&gt;Delay 5 seconds&lt;/Description&gt;
-      &lt;ActionData&gt;{&quot;ConnectionString&quot;:null,&quot;QueryTimeout&quot;:null,&quot;SqlQuery&quot;:&quot;WAITFOR DELAY &#39;00:00:05&#39;&quot;,&quot;BindTokens&quot;:null,&quot;OutputTokenName&quot;:null,&quot;ExtractColumns&quot;:null,&quot;OnError&quot;:[],&quot;ShowErrors&quot;:false,&quot;DbConnector&quot;:{&quot;Type&quot;:&quot;Database&quot;,&quot;Group&quot;:&quot;&quot;,&quot;EntireGroup&quot;:false}}&lt;/ActionData&gt;
+      &lt;ActionData&gt;{&quot;ConnectionString&quot;:null,&quot;QueryTimeout&quot;:null,&quot;SqlQuery&quot;:&quot;WAITFOR DELAY &#39;00:00:05&#39;&quot;,&quot;BindTokens&quot;:null,&quot;OutputTokenName&quot;:null,&quot;ExtractColumns&quot;:null,&quot;OnError&quot;:[],&quot;ShowErrors&quot;:false,&quot;DbConnector&quot;:{&quot;Type&quot;:&quot;Database&quot;,&quot;Group&quot;:&quot;&quot;,&quot;EntireGroup&quot;:false},&quot;UseTransactions&quot;:true}&lt;/ActionData&gt;
       &lt;IsDeleted&gt;false&lt;/IsDeleted&gt;
     &lt;/ActionInfo&gt;
     &lt;ActionInfo&gt;

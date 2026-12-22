@@ -2,13 +2,13 @@
   "InputFields": [],
   "OutputFields": [
     {
-      "Id": 25,
+      "Id": 107,
       "Name": "Version",
       "DefaultValue": "[Version]",
       "Type": "Output",
       "InputType": "Text",
       "EntityVersionId": null,
-      "WorkflowId": 22,
+      "WorkflowId": 90,
       "ContractFieldId": null,
       "IsDeleted": false,
       "Required": false,
@@ -16,7 +16,7 @@
       "OrderIndex": 0
     }
   ],
-  "Id": 22,
+  "Id": 90,
   "GlobalId": "a19e4122-fe9f-46c6-8670-419b3f0eec92",
   "ContractId": null,
   "ConfigGenerationGlobalId": "a19e4122-fe9f-46c6-8670-419b3f0eec92",
@@ -26,15 +26,15 @@
   "IsDebug": false,
   "IsSystem": true,
   "ActionList": {
-    "Id": 830,
-    "GlobalId": "f32b0711-ee29-48b9-a499-2a119ae87f6c",
+    "Id": 2482,
+    "GlobalId": "4cb30707-0949-4468-870a-afbaa1b02df1",
     "Actions": [
       {
-        "Id": 582,
+        "Id": 1800,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Server Request",
         "ActionErrorMessage": null,
-        "ActionStackId": 830,
+        "ActionStackId": 2482,
         "ActionType": "ServerRequestHttpClient",
         "Condition": null,
         "IsDeleted": false,
@@ -43,9 +43,9 @@
         "DiagramUID": "Activity_1lroox0",
         "ActionParameters": [
           {
-            "Id": 2806,
+            "Id": 8973,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "URL",
             "Value": "https://services.plantanapp.com/api/GetLastReleasedVersion",
             "ActionStackId": null,
@@ -56,9 +56,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2807,
+            "Id": 8974,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "UrlTokenContext",
             "Value": "Url",
             "ActionStackId": null,
@@ -69,9 +69,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2808,
+            "Id": 8975,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "UseSSL",
             "Value": null,
             "ActionStackId": null,
@@ -82,9 +82,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2809,
+            "Id": 8976,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "Certificate",
             "Value": null,
             "ActionStackId": null,
@@ -95,9 +95,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2810,
+            "Id": 8977,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "Timeout",
             "Value": null,
             "ActionStackId": null,
@@ -108,9 +108,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2811,
+            "Id": 8978,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "HttpMethod",
             "Value": "GET",
             "ActionStackId": null,
@@ -121,9 +121,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2812,
+            "Id": 8979,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "Data",
             "Value": null,
             "ActionStackId": null,
@@ -134,9 +134,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2813,
+            "Id": 8980,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "DoNotEscapeTokens",
             "Value": null,
             "ActionStackId": null,
@@ -147,9 +147,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2814,
+            "Id": 8981,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "DisableReferer",
             "Value": null,
             "ActionStackId": null,
@@ -160,9 +160,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2815,
+            "Id": 8982,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "UseDNNProxySettings",
             "Value": null,
             "ActionStackId": null,
@@ -173,9 +173,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2816,
+            "Id": 8983,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "AddCurrentCookies",
             "Value": null,
             "ActionStackId": null,
@@ -186,9 +186,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2817,
+            "Id": 8984,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "IgnoreErrors",
             "Value": null,
             "ActionStackId": null,
@@ -199,17 +199,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2818,
+            "Id": 8985,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "OnError",
             "Value": {
-              "Id": 831,
-              "GlobalId": "25fca25a-c238-4700-a1d7-868b6b3958dd",
+              "Id": 2483,
+              "GlobalId": "da9896a0-b971-4134-8b6c-e5dab5430f0c",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 831,
+            "ActionStackId": 2483,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -217,9 +217,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2819,
+            "Id": 8986,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "CookieContainerToken",
             "Value": null,
             "ActionStackId": null,
@@ -230,9 +230,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2820,
+            "Id": 8987,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "Headers",
             "Value": [],
             "ActionStackId": null,
@@ -243,9 +243,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2821,
+            "Id": 8988,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "OutputTokenName",
             "Value": "Version",
             "ActionStackId": null,
@@ -256,9 +256,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2822,
+            "Id": 8989,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 582,
+            "ActionId": 1800,
             "Name": "OutputHeaders",
             "Value": [],
             "ActionStackId": null,

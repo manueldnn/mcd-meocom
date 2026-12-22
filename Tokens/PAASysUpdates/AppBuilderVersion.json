@@ -17,8 +17,6 @@
   "src": {
     "type": "db",
     "sql": "SELECT Version FROM {databaseOwner}[{objectQualifier}Packages]\r\nWHERE Name = 'App.Builder'",
-    "col": "",
-    "cols": "",
     "connStr": "",
     "params": []
   }

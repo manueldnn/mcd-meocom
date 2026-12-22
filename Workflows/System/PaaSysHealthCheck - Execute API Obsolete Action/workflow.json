@@ -2,13 +2,13 @@
   "InputFields": [],
   "OutputFields": [
     {
-      "Id": 11,
+      "Id": 83,
       "Name": "AlertsJson",
       "DefaultValue": "[AlertsJson=[]]",
       "Type": "Output",
       "InputType": "Text",
       "EntityVersionId": null,
-      "WorkflowId": 9,
+      "WorkflowId": 69,
       "ContractFieldId": null,
       "IsDeleted": false,
       "Required": false,
@@ -16,7 +16,7 @@
       "OrderIndex": 0
     }
   ],
-  "Id": 9,
+  "Id": 69,
   "GlobalId": "3bce10b4-bf1b-4adf-b12e-07257f581303",
   "ContractId": null,
   "ConfigGenerationGlobalId": "3bce10b4-bf1b-4adf-b12e-07257f581303",
@@ -26,15 +26,15 @@
   "IsDebug": false,
   "IsSystem": true,
   "ActionList": {
-    "Id": 792,
-    "GlobalId": "93be4b64-64f6-4c2c-9b79-5f08ea2b093e",
+    "Id": 2423,
+    "GlobalId": "205f2de6-e085-4360-ac79-ee712bc48817",
     "Actions": [
       {
-        "Id": 543,
+        "Id": 1740,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Run SQL Query",
         "ActionErrorMessage": null,
-        "ActionStackId": 792,
+        "ActionStackId": 2423,
         "ActionType": "RunSql",
         "Condition": null,
         "IsDeleted": false,
@@ -43,9 +43,9 @@
         "DiagramUID": "Activity_1ib3kx0",
         "ActionParameters": [
           {
-            "Id": 2520,
+            "Id": 8569,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "ConnectionString",
             "Value": null,
             "ActionStackId": null,
@@ -56,9 +56,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2521,
+            "Id": 8570,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "QueryTimeout",
             "Value": null,
             "ActionStackId": null,
@@ -69,9 +69,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2522,
+            "Id": 8571,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "UseTransactions",
             "Value": true,
             "ActionStackId": null,
@@ -82,9 +82,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2523,
+            "Id": 8572,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "SqlQuery",
             "Value": "WITH ActionsCTE AS\r\n(\r\n    SELECT\r\n        a.Id AS resourceId,\r\n        'Medium' AS severity,\r\n        JSON_QUERY\r\n        (\r\n            (\r\n                SELECT\r\n                    a.Id AS ActionId,\r\n                    a.Description,\r\n                    a.ActionType,\r\n                    'true' AS paa_preventMajorUpgrades\r\n                FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n            )\r\n        ) AS properties\r\n    FROM paa.Actions a\r\n    WHERE a.ActionType = 'ExecuteApiMethod'\r\n)\r\nSELECT\r\n(\r\n    SELECT\r\n        resourceId,\r\n        severity,\r\n        JSON_QUERY(properties) AS properties\r\n    FROM ActionsCTE\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;",
             "ActionStackId": null,
@@ -95,17 +95,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2524,
+            "Id": 8573,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "OnError",
             "Value": {
-              "Id": 793,
-              "GlobalId": "0936f73c-0686-48ff-83c1-bb220269601e",
+              "Id": 2424,
+              "GlobalId": "26c1431a-ffba-4bc1-936e-18726005370e",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 793,
+            "ActionStackId": 2424,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -113,9 +113,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2525,
+            "Id": 8574,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "ShowErrors",
             "Value": null,
             "ActionStackId": null,
@@ -126,9 +126,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2526,
+            "Id": 8575,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "DbConnector",
             "Value": {
               "Entry": "",
@@ -146,9 +146,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2527,
+            "Id": 8576,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "BindTokens",
             "Value": [
               {
@@ -164,9 +164,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2528,
+            "Id": 8577,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "OutputTokenName",
             "Value": "AlertsJson",
             "ActionStackId": null,
@@ -177,9 +177,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2529,
+            "Id": 8578,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 543,
+            "ActionId": 1740,
             "Name": "ExtractColumns",
             "Value": [],
             "ActionStackId": null,

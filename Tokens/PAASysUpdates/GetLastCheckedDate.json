@@ -17,8 +17,6 @@
   "src": {
     "type": "db",
     "sql": "Select FORMAT(MAX(CreatedDate), 'dddd, MMM dd, yyyy, h:mm tt') AS LastDateChecked from {databaseOwner}[{objectQualifier}PlantAnApp_Updates]",
-    "col": "",
-    "cols": "",
     "connStr": "",
     "params": []
   }

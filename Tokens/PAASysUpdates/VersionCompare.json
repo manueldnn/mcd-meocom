@@ -21,9 +21,6 @@
     "debugScript": false,
     "lang": "csharp",
     "language": "csharp",
-    "params": [
-      "LeftValue",
-      "RightValue"
-    ]
+    "params": []
   }
 }

@@ -2,13 +2,13 @@
   "InputFields": [],
   "OutputFields": [
     {
-      "Id": 14,
+      "Id": 86,
       "Name": "AlertsJson",
       "DefaultValue": "[AlertsJson=[]]",
       "Type": "Output",
       "InputType": "Text",
       "EntityVersionId": null,
-      "WorkflowId": 12,
+      "WorkflowId": 72,
       "ContractFieldId": null,
       "IsDeleted": false,
       "Required": false,
@@ -16,7 +16,7 @@
       "OrderIndex": 0
     }
   ],
-  "Id": 12,
+  "Id": 72,
   "GlobalId": "998eec15-a83b-462d-9d55-d803b878482d",
   "ContractId": null,
   "ConfigGenerationGlobalId": "998eec15-a83b-462d-9d55-d803b878482d",
@@ -26,15 +26,15 @@
   "IsDebug": false,
   "IsSystem": true,
   "ActionList": {
-    "Id": 798,
-    "GlobalId": "cfb48df7-3979-490a-baba-5c7a43aa130b",
+    "Id": 2429,
+    "GlobalId": "13d183cb-5dea-44df-9c09-a7a923d37fc5",
     "Actions": [
       {
-        "Id": 546,
+        "Id": 1743,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Notes",
         "ActionErrorMessage": null,
-        "ActionStackId": 798,
+        "ActionStackId": 2429,
         "ActionType": "Notes",
         "Condition": null,
         "IsDeleted": false,
@@ -43,9 +43,9 @@
         "DiagramUID": "Activity_0oomau6",
         "ActionParameters": [
           {
-            "Id": 2550,
+            "Id": 8599,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 546,
+            "ActionId": 1743,
             "Name": "Notes",
             "Value": "<p>Monitors the <strong>dbo.DnnSharp_SharpScheduler_FireTriggers</strong> table for excessive numbers of pending database trigger events.</p>\n<p>Each pending event is associated with a specific automation trigger. Under normal conditions, these events are processed quickly and the queue remains small. A growing queue indicates that database trigger events are being generated faster than they can be processed.</p>\n<p>The workflow groups pending events by trigger and generates one alert for each trigger with more than <strong>99</strong> pending events. Alert severity is determined by the number of queued events:</p>\n<ul>\n<li><strong>Warning:</strong> 100&ndash;999 pending events</li>\n<li><strong>Medium:</strong> 1,000&ndash;9,999 pending events</li>\n<li><strong>Critical:</strong> 10,000 or more pending events</li>\n</ul>\n<p>The alert includes the trigger identifier, trigger type, pending event count, associated job information, enabled status, and last modified date. If either the job or trigger is disabled, a hint is included indicating that queued events will not be processed until both are enabled.</p>\n<p>This alert helps identify runaway database trigger loops, high-volume database activity, or slow-running automations before the FireTriggers queue grows large enough to affect overall system performance.</p>",
             "ActionStackId": null,
@@ -61,11 +61,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 547,
+        "Id": 1744,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Find ConfigURL",
         "ActionErrorMessage": null,
-        "ActionStackId": 798,
+        "ActionStackId": 2429,
         "ActionType": "ExecuteActions",
         "Condition": null,
         "IsDeleted": false,
@@ -74,20 +74,20 @@
         "DiagramUID": "Activity_1gnkfao",
         "ActionParameters": [
           {
-            "Id": 2564,
+            "Id": 8613,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 547,
+            "ActionId": 1744,
             "Name": "ActionList",
             "Value": {
-              "Id": 799,
-              "GlobalId": "a71d3f6d-8de3-4085-98a7-3f03ab5ba1ca",
+              "Id": 2430,
+              "GlobalId": "9848cf5f-b7ce-4195-89ef-92342d726f82",
               "Actions": [
                 {
-                  "Id": 548,
+                  "Id": 1745,
                   "GlobalId": "00000000-0000-0000-0000-000000000000",
                   "Description": "get PAATabID",
                   "ActionErrorMessage": null,
-                  "ActionStackId": 799,
+                  "ActionStackId": 2430,
                   "ActionType": "RunSql",
                   "Condition": null,
                   "IsDeleted": false,
@@ -96,9 +96,9 @@
                   "DiagramUID": "09c4aa1f-3922-4965-a0d4-e6271b4dd432",
                   "ActionParameters": [
                     {
-                      "Id": 2551,
+                      "Id": 8600,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "ConnectionString",
                       "Value": null,
                       "ActionStackId": null,
@@ -109,9 +109,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2552,
+                      "Id": 8601,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "QueryTimeout",
                       "Value": null,
                       "ActionStackId": null,
@@ -122,9 +122,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2553,
+                      "Id": 8602,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "SqlQuery",
                       "Value": "SELECT top 1 \r\n    t.TabID,\r\n    t.TabName,\r\n    t.TabPath,\r\n    t.PortalID\r\nFROM {databaseOwner}[{objectQualifier}ModuleDefinitions] md\r\nINNER JOIN {databaseOwner}[{objectQualifier}Modules] m\r\n    ON md.ModuleDefID = m.ModuleDefID\r\nINNER JOIN {databaseOwner}[{objectQualifier}TabModules] tm\r\n    ON m.ModuleID = tm.ModuleID\r\nINNER JOIN {databaseOwner}[{objectQualifier}Tabs] t\r\n    ON tm.TabID = t.TabID\r\nWHERE md.FriendlyName = 'PlantAnAppConfiguration';",
                       "ActionStackId": null,
@@ -135,17 +135,17 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2554,
+                      "Id": 8603,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "OnError",
                       "Value": {
-                        "Id": 800,
-                        "GlobalId": "edf4238f-a8b1-49c5-a2d1-5de1bf873588",
+                        "Id": 2431,
+                        "GlobalId": "ecf590cd-9678-4b2d-812d-3a9ddc8669da",
                         "Actions": [],
                         "IsInvalid": false
                       },
-                      "ActionStackId": 800,
+                      "ActionStackId": 2431,
                       "ParentParameterId": null,
                       "IsExpression": false,
                       "OrderIndex": 0,
@@ -153,9 +153,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2555,
+                      "Id": 8604,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "ShowErrors",
                       "Value": null,
                       "ActionStackId": null,
@@ -166,9 +166,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2556,
+                      "Id": 8605,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "DbConnector",
                       "Value": {
                         "Entry": "",
@@ -186,9 +186,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2557,
+                      "Id": 8606,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "BindTokens",
                       "Value": [],
                       "ActionStackId": null,
@@ -199,9 +199,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2558,
+                      "Id": 8607,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "OutputTokenName",
                       "Value": null,
                       "ActionStackId": null,
@@ -212,9 +212,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2559,
+                      "Id": 8608,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "ExtractColumns",
                       "Value": [
                         {
@@ -230,9 +230,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2560,
+                      "Id": 8609,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 548,
+                      "ActionId": 1745,
                       "Name": "UseTransactions",
                       "Value": true,
                       "ActionStackId": null,
@@ -248,11 +248,11 @@
                   "HasActionParameters": false
                 },
                 {
-                  "Id": 549,
+                  "Id": 1746,
                   "GlobalId": "00000000-0000-0000-0000-000000000000",
                   "Description": null,
                   "ActionErrorMessage": null,
-                  "ActionStackId": 799,
+                  "ActionStackId": 2430,
                   "ActionType": "ApplyTokens",
                   "Condition": null,
                   "IsDeleted": false,
@@ -261,9 +261,9 @@
                   "DiagramUID": "e155ff01-247f-4c9c-8f09-acb0b810fa02",
                   "ActionParameters": [
                     {
-                      "Id": 2561,
+                      "Id": 8610,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 549,
+                      "ActionId": 1746,
                       "Name": "TokenizeTokenNames",
                       "Value": null,
                       "ActionStackId": null,
@@ -274,9 +274,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2562,
+                      "Id": 8611,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 549,
+                      "ActionId": 1746,
                       "Name": "RecursionCount",
                       "Value": "1",
                       "ActionStackId": null,
@@ -287,9 +287,9 @@
                       "LastModifiedBy": null
                     },
                     {
-                      "Id": 2563,
+                      "Id": 8612,
                       "GlobalId": "00000000-0000-0000-0000-000000000000",
-                      "ActionId": 549,
+                      "ActionId": 1746,
                       "Name": "Tokens",
                       "Value": [
                         {
@@ -312,7 +312,7 @@
               ],
               "IsInvalid": false
             },
-            "ActionStackId": 799,
+            "ActionStackId": 2430,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -320,17 +320,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2565,
+            "Id": 8614,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 547,
+            "ActionId": 1744,
             "Name": "OnError",
             "Value": {
-              "Id": 801,
-              "GlobalId": "2ca8b6bf-f18b-4ad9-b971-e08b57a35008",
+              "Id": 2432,
+              "GlobalId": "8e65999e-c871-427e-a348-2d7a28caf9ae",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 801,
+            "ActionStackId": 2432,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -343,11 +343,11 @@
         "HasActionParameters": false
       },
       {
-        "Id": 550,
+        "Id": 1747,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Run SQL Query",
         "ActionErrorMessage": null,
-        "ActionStackId": 798,
+        "ActionStackId": 2429,
         "ActionType": "RunSql",
         "Condition": null,
         "IsDeleted": false,
@@ -356,9 +356,9 @@
         "DiagramUID": "Activity_0wu1thn",
         "ActionParameters": [
           {
-            "Id": 2566,
+            "Id": 8615,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "ConnectionString",
             "Value": null,
             "ActionStackId": null,
@@ -369,9 +369,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2567,
+            "Id": 8616,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "QueryTimeout",
             "Value": null,
             "ActionStackId": null,
@@ -382,9 +382,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2568,
+            "Id": 8617,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "UseTransactions",
             "Value": true,
             "ActionStackId": null,
@@ -395,9 +395,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2569,
+            "Id": 8618,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "SqlQuery",
             "Value": "WITH FireTriggerQueueCTE AS\r\n(\r\n    SELECT\r\n        t.Id AS resourceId,\r\n\r\n        COUNT(ft.Id) AS PendingEvents,\r\n\r\n        CASE\r\n            WHEN COUNT(ft.Id) > 10000 THEN 'Critical'\r\n            WHEN COUNT(ft.Id) > 1000  THEN 'Medium'\r\n            ELSE 'Warning'\r\n        END AS severity,\r\n\r\nJSON_QUERY\r\n(\r\n    (\r\n        SELECT\r\n            t.Id                AS TriggerId,\r\n            t.TriggerDefId      AS TriggerDefId,\r\n            COUNT(ft.Id)        AS PendingEvents,\r\n\r\n            j.Id                AS JobId,\r\n            j.Name              AS JobName,\r\n            j.IsEnabled         AS JobEnabled,\r\n\r\n            t.IsEnabled         AS TriggerEnabled,\r\n            t.LastModified      AS TriggerLastModified,\r\n\r\n            CASE\r\n                WHEN j.IsEnabled = 0 OR t.IsEnabled = 0 THEN\r\n                    'Hint: There are unprocessed events for this trigger. They will not be processed until both the job and trigger are enabled.'\r\n                ELSE ''\r\n            END AS HintMustEnable,\r\n\r\n            @ConfigURL AS ConfigURL\r\n\r\n\r\n        FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n    )\r\n) AS properties\r\n    FROM {databaseOwner}[{objectQualifier}DnnSharp_SharpScheduler_FireTriggers] ft\r\n    INNER JOIN {databaseOwner}[{objectQualifier}DnnSharp_SharpScheduler_Triggers] t\r\n        ON ft.TriggerId = t.Id\r\n    INNER JOIN {databaseOwner}[{objectQualifier}DnnSharp_SharpScheduler_Jobs] j\r\n        ON t.JobId = j.Id\r\n\r\n    GROUP BY\r\n        t.Id,\r\n        t.TriggerDefId,\r\n        t.IsEnabled,\r\n        t.LastModified,\r\n        j.Id,\r\n        j.Name,\r\n        j.IsEnabled\r\n\r\n    HAVING COUNT(ft.Id) > 99\r\n)\r\n\r\nSELECT\r\n(\r\n    SELECT\r\n        resourceId,\r\n        severity,\r\n        JSON_QUERY(properties) AS properties\r\n    FROM FireTriggerQueueCTE\r\n    ORDER BY PendingEvents DESC\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;",
             "ActionStackId": null,
@@ -408,17 +408,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2570,
+            "Id": 8619,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "OnError",
             "Value": {
-              "Id": 802,
-              "GlobalId": "1c29344e-f964-40a0-b533-a076edfca549",
+              "Id": 2433,
+              "GlobalId": "774f5520-bf26-4bfb-8ace-ac34d462ce18",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 802,
+            "ActionStackId": 2433,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -426,9 +426,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2571,
+            "Id": 8620,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "ShowErrors",
             "Value": true,
             "ActionStackId": null,
@@ -439,9 +439,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2572,
+            "Id": 8621,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "DbConnector",
             "Value": {
               "Entry": "",
@@ -459,9 +459,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2573,
+            "Id": 8622,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "BindTokens",
             "Value": [
               {
@@ -477,9 +477,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2574,
+            "Id": 8623,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "OutputTokenName",
             "Value": "AlertsJson",
             "ActionStackId": null,
@@ -490,9 +490,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2575,
+            "Id": 8624,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 550,
+            "ActionId": 1747,
             "Name": "ExtractColumns",
             "Value": [],
             "ActionStackId": null,

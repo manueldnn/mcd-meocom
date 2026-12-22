@@ -17,8 +17,6 @@
   "src": {
     "type": "db",
     "sql": "SELECT GlobalId FROM {databaseOwner}[{objectQualifier}PlantAnApp_Workflows_Workflows]\r\nWHERE Name = 'Get App Builder Updates'",
-    "col": "",
-    "cols": "",
     "connStr": "",
     "params": []
   }

@@ -17,8 +17,6 @@
   "src": {
     "type": "db",
     "sql": "SELECT TOP 1 CONCAT(Major, '.', Minor, '.', Build) AS CurrentVersion\r\nFROM {databaseOwner}[{objectQualifier}Version]\r\nORDER BY VersionId DESC",
-    "col": "",
-    "cols": "",
     "connStr": "",
     "params": []
   }

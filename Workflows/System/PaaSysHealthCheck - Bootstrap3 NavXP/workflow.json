@@ -2,13 +2,13 @@
   "InputFields": [],
   "OutputFields": [
     {
-      "Id": 7,
+      "Id": 79,
       "Name": "AlertsJson",
       "DefaultValue": "[AlertsJson=[]]",
       "Type": "Output",
       "InputType": "Text",
       "EntityVersionId": null,
-      "WorkflowId": 5,
+      "WorkflowId": 65,
       "ContractFieldId": null,
       "IsDeleted": false,
       "Required": false,
@@ -16,7 +16,7 @@
       "OrderIndex": 0
     }
   ],
-  "Id": 5,
+  "Id": 65,
   "GlobalId": "7d319df4-7397-47d5-b960-966c74493022",
   "ContractId": null,
   "ConfigGenerationGlobalId": "7d319df4-7397-47d5-b960-966c74493022",
@@ -26,15 +26,15 @@
   "IsDebug": false,
   "IsSystem": true,
   "ActionList": {
-    "Id": 781,
-    "GlobalId": "e3c8fcba-4d4f-40bd-90d5-7a3f786fbb55",
+    "Id": 2412,
+    "GlobalId": "77b078a8-43e0-40fe-8c05-050a46cdfd0a",
     "Actions": [
       {
-        "Id": 536,
+        "Id": 1733,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Run SQL Query",
         "ActionErrorMessage": null,
-        "ActionStackId": 781,
+        "ActionStackId": 2412,
         "ActionType": "RunSql",
         "Condition": null,
         "IsDeleted": false,
@@ -43,9 +43,9 @@
         "DiagramUID": "Activity_1ib3kx0",
         "ActionParameters": [
           {
-            "Id": 2465,
+            "Id": 8514,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "ConnectionString",
             "Value": null,
             "ActionStackId": null,
@@ -56,9 +56,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2466,
+            "Id": 8515,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "QueryTimeout",
             "Value": null,
             "ActionStackId": null,
@@ -69,9 +69,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2467,
+            "Id": 8516,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "UseTransactions",
             "Value": true,
             "ActionStackId": null,
@@ -82,9 +82,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2468,
+            "Id": 8517,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "SqlQuery",
             "Value": "WITH NavXpAlertsCTE AS\r\n(\r\n    SELECT\r\n        m.ModuleID AS resourceId,\r\n        'Medium' AS severity,\r\n        JSON_QUERY\r\n        (\r\n            (\r\n                SELECT\r\n                    t.TabID AS PageNumber,\r\n                    t.TabName AS PageName,\r\n                    tm.ModuleTitle,\r\n                    tm.PaneName,\r\n                    t.PortalID AS PortalId,\r\n                    pl.PortalName,\r\n                    m.ModuleID,\r\n                    ni.InstanceName,\r\n                    ni.Template,\r\n                    ni.IncludeBootstrap,\r\n                    LTRIM(\r\n                        CONCAT(\r\n                            CASE\r\n                                WHEN ni.IncludeBootstrap = 1\r\n                                    THEN 'The Settings / Include Bootstrap checkbox is checked'\r\n                                ELSE ''\r\n                            END,\r\n                            CASE\r\n                                WHEN ni.IncludeBootstrap = 1\r\n                                     AND ni.Template IN\r\n                                     (\r\n                                         'BootstrapTopFixed',\r\n                                         'BootstrapRightSticky',\r\n                                         'BootstrapLeftSticky',\r\n                                         'BootstrapTopSticky',\r\n                                         'PageBuilderDefault'\r\n                                     )\r\n                                    THEN '; '\r\n                                ELSE ''\r\n                            END,\r\n                            CASE\r\n                                WHEN ni.Template IN\r\n                                     (\r\n                                         'BootstrapTopFixed',\r\n                                         'BootstrapRightSticky',\r\n                                         'BootstrapLeftSticky',\r\n                                         'BootstrapTopSticky',\r\n                                         'PageBuilderDefault'\r\n                                     )\r\n                                    THEN CONCAT(\r\n                                        'The Settings / Template value, ',\r\n                                        ni.Template,\r\n                                        ', is Bootstrap3'\r\n                                    )\r\n                                ELSE ''\r\n                            END\r\n                        )\r\n                    ) AS Details,\r\n                    'true' AS paa_preventMajorUpgrades\r\n                FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n            )\r\n        ) AS properties,\r\n        ROW_NUMBER() OVER\r\n        (\r\n            PARTITION BY m.ModuleID\r\n            ORDER BY t.TabID\r\n        ) AS rn\r\n    FROM {databaseOwner}[{objectQualifier}DnnSharp_NavXp_Instances] ni\r\n    INNER JOIN {databaseOwner}[{objectQualifier}Modules] m\r\n        ON m.ModuleID = ni.ModuleID\r\n    INNER JOIN {databaseOwner}[{objectQualifier}TabModules] tm\r\n        ON tm.ModuleID = m.ModuleID\r\n    INNER JOIN {databaseOwner}[{objectQualifier}Tabs] t\r\n        ON t.TabID = tm.TabID\r\n    OUTER APPLY\r\n    (\r\n        SELECT TOP (1)\r\n            pl.PortalName\r\n        FROM {databaseOwner}[{objectQualifier}PortalLocalization] pl\r\n        WHERE pl.PortalID = t.PortalID\r\n        ORDER BY\r\n            CASE WHEN pl.CultureCode = 'en-US' THEN 0 ELSE 1 END,\r\n            pl.CultureCode\r\n    ) pl\r\n    WHERE\r\n        tm.IsDeleted = 0\r\n        AND\r\n        (\r\n            ni.IncludeBootstrap = 1\r\n            OR ni.Template IN\r\n            (\r\n                'BootstrapTopFixed',\r\n                'BootstrapRightSticky',\r\n                'BootstrapLeftSticky',\r\n                'BootstrapTopSticky',\r\n                'PageBuilderDefault'\r\n            )\r\n        )\r\n)\r\nSELECT\r\n(\r\n    SELECT\r\n        resourceId,\r\n        severity,\r\n        properties\r\n    FROM NavXpAlertsCTE\r\n    WHERE rn = 1\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;",
             "ActionStackId": null,
@@ -95,17 +95,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2469,
+            "Id": 8518,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "OnError",
             "Value": {
-              "Id": 782,
-              "GlobalId": "e12f1b90-56de-4e29-b7c2-861c90e006d9",
+              "Id": 2413,
+              "GlobalId": "e1e0179c-6435-41dd-8a49-2c92dc3ab533",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 782,
+            "ActionStackId": 2413,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -113,9 +113,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2470,
+            "Id": 8519,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "ShowErrors",
             "Value": null,
             "ActionStackId": null,
@@ -126,9 +126,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2471,
+            "Id": 8520,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "DbConnector",
             "Value": {
               "Entry": "",
@@ -146,9 +146,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2472,
+            "Id": 8521,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "BindTokens",
             "Value": [
               {
@@ -164,9 +164,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2473,
+            "Id": 8522,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "OutputTokenName",
             "Value": "AlertsJson",
             "ActionStackId": null,
@@ -177,9 +177,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2474,
+            "Id": 8523,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 536,
+            "ActionId": 1733,
             "Name": "ExtractColumns",
             "Value": [],
             "ActionStackId": null,

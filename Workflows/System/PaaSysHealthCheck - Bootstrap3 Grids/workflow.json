@@ -2,13 +2,13 @@
   "InputFields": [],
   "OutputFields": [
     {
-      "Id": 6,
+      "Id": 78,
       "Name": "AlertsJson",
       "DefaultValue": "[AlertsJson=[]]",
       "Type": "Output",
       "InputType": "Text",
       "EntityVersionId": null,
-      "WorkflowId": 4,
+      "WorkflowId": 64,
       "ContractFieldId": null,
       "IsDeleted": false,
       "Required": false,
@@ -16,7 +16,7 @@
       "OrderIndex": 0
     }
   ],
-  "Id": 4,
+  "Id": 64,
   "GlobalId": "4a01bcfa-19de-48f7-9580-b973f8f48f89",
   "ContractId": null,
   "ConfigGenerationGlobalId": "4a01bcfa-19de-48f7-9580-b973f8f48f89",
@@ -26,15 +26,15 @@
   "IsDebug": false,
   "IsSystem": true,
   "ActionList": {
-    "Id": 779,
-    "GlobalId": "b69058e6-8049-4f4f-a30f-5d8c4671d9dd",
+    "Id": 2410,
+    "GlobalId": "f4debbc1-e825-45c8-94cb-5c9e10e1ad70",
     "Actions": [
       {
-        "Id": 535,
+        "Id": 1732,
         "GlobalId": "00000000-0000-0000-0000-000000000000",
         "Description": "Run SQL Query",
         "ActionErrorMessage": null,
-        "ActionStackId": 779,
+        "ActionStackId": 2410,
         "ActionType": "RunSql",
         "Condition": null,
         "IsDeleted": false,
@@ -43,9 +43,9 @@
         "DiagramUID": "Activity_01zhsqo",
         "ActionParameters": [
           {
-            "Id": 2455,
+            "Id": 8504,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "ConnectionString",
             "Value": null,
             "ActionStackId": null,
@@ -56,9 +56,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2456,
+            "Id": 8505,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "QueryTimeout",
             "Value": null,
             "ActionStackId": null,
@@ -69,9 +69,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2457,
+            "Id": 8506,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "UseTransactions",
             "Value": true,
             "ActionStackId": null,
@@ -82,9 +82,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2458,
+            "Id": 8507,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "SqlQuery",
             "Value": "WITH ListingsCTE AS\r\n(\r\n    SELECT\r\n        lv.ListingModuleId AS resourceId,\r\n        'Medium' AS severity,\r\n        JSON_QUERY\r\n        (\r\n            (\r\n                SELECT\r\n                    t.TabID AS PageNumber,\r\n                    t.TabName AS PageName,\r\n                    tm.ModuleTitle,\r\n                    tm.PaneName,\r\n                    t.PortalID AS PortalId,\r\n                    pl.PortalName,\r\n                    m.ModuleID,\r\n                    'true' AS paa_preventMajorUpgrades\r\n                FOR JSON PATH, WITHOUT_ARRAY_WRAPPER\r\n            )\r\n        ) AS properties,\r\n        ROW_NUMBER() OVER\r\n        (\r\n            PARTITION BY lv.ListingModuleId\r\n            ORDER BY t.TabID\r\n        ) AS rn\r\n    FROM {databaseOwner}[{objectQualifier}PlantAnApp_Listing_Views] lv\r\n    INNER JOIN {databaseOwner}[{objectQualifier}Modules] m\r\n        ON m.ModuleID = lv.ListingModuleId\r\n    INNER JOIN {databaseOwner}[{objectQualifier}TabModules] tm\r\n        ON m.ModuleID = tm.ModuleID\r\n    INNER JOIN {databaseOwner}[{objectQualifier}Tabs] t\r\n        ON tm.TabID = t.TabID\r\n    OUTER APPLY\r\n    (\r\n        SELECT TOP (1)\r\n            pl.PortalName\r\n        FROM {databaseOwner}[{objectQualifier}PortalLocalization] pl\r\n        WHERE pl.PortalID = t.PortalID\r\n        ORDER BY\r\n            CASE WHEN pl.CultureCode = 'en-US' THEN 0 ELSE 1 END,\r\n            pl.CultureCode\r\n    ) pl\r\n    WHERE lv.ViewName = 'Legacy'\r\n      AND lv.IsEnabled = 1\r\n      AND tm.IsDeleted = 0\r\n)\r\nSELECT\r\n(\r\n    SELECT\r\n        resourceId,\r\n        severity,\r\n        properties\r\n    FROM ListingsCTE\r\n    WHERE rn = 1\r\n    FOR JSON PATH\r\n) AS PAASysAlerts;",
             "ActionStackId": null,
@@ -95,17 +95,17 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2459,
+            "Id": 8508,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "OnError",
             "Value": {
-              "Id": 780,
-              "GlobalId": "1dbdf84c-97b7-43db-9ecb-85479a2e8bf6",
+              "Id": 2411,
+              "GlobalId": "10a8aad0-0881-4723-b75b-1ee1f06da972",
               "Actions": [],
               "IsInvalid": false
             },
-            "ActionStackId": 780,
+            "ActionStackId": 2411,
             "ParentParameterId": null,
             "IsExpression": false,
             "OrderIndex": 0,
@@ -113,9 +113,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2460,
+            "Id": 8509,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "ShowErrors",
             "Value": true,
             "ActionStackId": null,
@@ -126,9 +126,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2461,
+            "Id": 8510,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "DbConnector",
             "Value": {
               "Entry": "",
@@ -146,9 +146,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2462,
+            "Id": 8511,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "BindTokens",
             "Value": [],
             "ActionStackId": null,
@@ -159,9 +159,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2463,
+            "Id": 8512,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "OutputTokenName",
             "Value": "AlertsJson",
             "ActionStackId": null,
@@ -172,9 +172,9 @@
             "LastModifiedBy": null
           },
           {
-            "Id": 2464,
+            "Id": 8513,
             "GlobalId": "00000000-0000-0000-0000-000000000000",
-            "ActionId": 535,
+            "ActionId": 1732,
             "Name": "ExtractColumns",
             "Value": [],
             "ActionStackId": null,
