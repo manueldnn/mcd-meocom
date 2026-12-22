@@ -1,0 +1,11 @@
+{
+  "Id": 3,
+  "GlobalId": "d62a7f6f-a05e-484d-9907-9ee8a95661e8",
+  "BuiltInEntityType": "Documents",
+  "Properties": [
+    {
+      "Name": "FileName",
+      "GlobalId": "d5175e42-b4b2-47f7-b0d1-41deabb8fe16"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "globalId": "e8b07ee5-f7b1-4317-959c-51ddf7cc651e",
+  "namespace": {
+    "globalId": "8ce488d6-3e87-4168-bb76-74b68fc26919",
+    "name": "PAASysUpdates",
+    "description": "",
+    "isSystem": true
+  },
+  "name": "VersionCompare",
+  "description": "",
+  "defaultValue": "",
+  "cacheTimeSec": 0,
+  "cacheLayer": "global",
+  "replaceTokens": false,
+  "decodeHtml": false,
+  "stripHtmlTags": false,
+  "src": {
+    "type": "razor",
+    "compiledRazorLocation": "host",
+    "assemblies": "",
+    "debugScript": false,
+    "lang": "csharp",
+    "language": "csharp",
+    "params": [
+      "LeftValue",
+      "RightValue"
+    ]
+  }
+}
