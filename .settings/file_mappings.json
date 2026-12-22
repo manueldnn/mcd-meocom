@@ -340,7 +340,12 @@
   ],
   "Entities": [],
   "ApiMethods": [],
-  "Roles": [],
+  "Roles": [
+    {
+      "Name": "UAT-13019 test",
+      "ContentPath": "Roles/UAT-13019 test.json"
+    }
+  ],
   "SchedulerJobs": [],
   "Connectors": [
     {
